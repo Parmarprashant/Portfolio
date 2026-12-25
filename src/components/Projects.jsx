@@ -1,192 +1,251 @@
-import { useState } from 'react';
-import { ChevronLeft, ArrowRight, ExternalLink, Github } from 'lucide-react';
-import { projects } from '../data/constants';
+import { useMemo, useState } from 'react';
+import { ArrowUpRight, Github, Pin, Plus, Youtube } from 'lucide-react';
+import Reveal from './Reveal';
+import { PROJECT_CATEGORIES, projects } from '../data/constants';
 
-const Projects = () => {
-  const [projectsToShow, setProjectsToShow] = useState(3);
-  const [activeTab, setActiveTab] = useState('Full Stack');
-  const isDark = document.documentElement.classList.contains('light-mode') === false;
+const PAGE_SIZE = 6;
 
-  const categories = ['Full Stack', 'Games', 'Frontend'];
-  const filteredProjects = projects.filter(project => project.category === activeTab);
+function projectCategories(project) {
+  return project.categories?.length ? project.categories : [project.category];
+}
+
+function getDemoUrl(project) {
+  const url = project.youtube;
+  if (typeof url !== 'string' || !url.startsWith('http')) return null;
+  // Hide placeholder demo links until a real video is published
+  if (/demo/i.test(url)) return null;
+  return url;
+}
+
+function getProjectLinks(project) {
+  return {
+    live: project.live && project.live !== '#' ? project.live : null,
+    github: project.github && project.github !== '#' ? project.github : null,
+    youtube: getDemoUrl(project),
+  };
+}
+
+const CATEGORY_COUNTS = Object.fromEntries(
+  PROJECT_CATEGORIES.map((category) => [
+    category,
+    category === 'All'
+      ? projects.length
+      : projects.filter((project) => projectCategories(project).includes(category)).length,
+  ])
+);
+
+export default function Projects() {
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  const filteredProjects = useMemo(() => {
+    const list = projects.filter(
+      (project) =>
+        activeCategory === 'All' || projectCategories(project).includes(activeCategory)
+    );
+    // Featured projects first, otherwise keep the order from constants.js
+    return [...list].sort(
+      (a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))
+    );
+  }, [activeCategory]);
+
+  const visibleProjects = filteredProjects.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredProjects.length;
+
+  const handleCategoryChange = (category) => {
+    setActiveCategory(category);
+    setVisibleCount(PAGE_SIZE);
+  };
 
   return (
-    <section id="projects" className="py-10 sm:py-12 md:py-16 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-600 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob animation-delay-1000"></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-12 md:mb-20 scroll-animate-up">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black mb-4 md:mb-6 tracking-tight gradient-text section-heading">
-            Featured Projects
+    <section
+      id="projects"
+      className="border-t border-line pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-10 lg:pb-16"
+    >
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10">
+        <Reveal>
+          <p className="eyebrow">Projects</p>
+          <h2 className="mt-4 max-w-2xl font-display text-4xl leading-[1.04] sm:text-5xl lg:text-6xl">
+            Things I&apos;ve built and shipped.
           </h2>
-          <p className="text-xl text-slate-300 scroll-animate-up" style={{ animationDelay: '0.2s' }}>A showcase of my full-stack MERN projects, from scalable web apps to real-time systems.</p>
-        </div>
+        </Reveal>
 
-        {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12 scroll-animate-up">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => {
-                setActiveTab(category);
-                setProjectsToShow(3);
-              }}
-              className={`px-6 py-2 rounded-full font-bold transition-all duration-300 ${
-                activeTab === category
-                  ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg shadow-blue-500/50 scale-105'
-                  : 'bg-slate-800/50 text-slate-300 hover:bg-slate-700 hover:text-white border border-blue-500/20'
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {filteredProjects.slice(0, projectsToShow).map((project, idx) => (
+        <Reveal delay={0.06} className="mt-10">
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div
-              key={idx}
-              className="card-hover group glass-effect rounded-2xl overflow-hidden border border-blue-500/20 hover:border-blue-500/50 relative scroll-animate-up animate-fade-scale"
-              style={{ transitionDelay: `${idx * 100}ms` }}
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter projects by category"
             >
-              <div className="relative h-48 bg-gradient-to-br from-blue-600 to-purple-600 overflow-hidden group">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
-                
-                {/* Pinned Badge */}
-                {project.pinned && (
-                  <div className="absolute top-3 right-3 z-20">
-                    <div className="px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-yellow-500/50 shadow-lg flex items-center gap-1.5">
-                      <span className="text-xs">📌</span>
-                      <span className="text-xs font-bold text-yellow-400 uppercase tracking-wider">Pinned</span>
+              {PROJECT_CATEGORIES.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => handleCategoryChange(category)}
+                    className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors duration-200 ${
+                      isActive
+                        ? 'border-ink bg-ink text-paper'
+                        : 'border-line text-ink-soft hover:border-ink hover:text-ink'
+                    }`}
+                  >
+                    {category}
+                    <span
+                      className={`text-[11px] tabular-nums ${
+                        isActive ? 'text-paper/70' : 'text-ink-soft/70'
+                      }`}
+                    >
+                      {CATEGORY_COUNTS[category]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p
+              className="shrink-0 text-sm text-ink-soft"
+              aria-live="polite"
+            >
+              Showing {visibleProjects.length} of {filteredProjects.length}
+            </p>
+          </div>
+        </Reveal>
+
+        {filteredProjects.length === 0 ? (
+          <Reveal className="mt-8">
+            <div className="card flex flex-col items-center justify-center px-6 py-16 text-center">
+              <p className="font-display text-3xl leading-tight sm:text-4xl">
+                More {activeCategory} projects are on the way.
+              </p>
+              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-soft">
+                I&apos;m building in this space right now. Check back soon, or get in touch
+                if you&apos;d like to collaborate on something.
+              </p>
+              <a href="#contact" className="btn btn-primary mt-6">
+                Get in touch
+              </a>
+            </div>
+          </Reveal>
+        ) : (
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {visibleProjects.map((project) => {
+              const categories = projectCategories(project);
+              const { live, github, youtube } = getProjectLinks(project);
+              const extraCategories = categories.filter(
+                (category) => category !== project.category
+              );
+
+              return (
+                <article
+                  key={`${activeCategory}-${project.title}`}
+                  className="fade-in card group flex h-full flex-col overflow-hidden"
+                >
+                  <div className="p-3 pb-0">
+                    <figure className="media-frame aspect-[16/10] overflow-hidden">
+                      <img
+                        src={project.image}
+                        alt={`${project.title} project preview`}
+                        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                      <span className="font-semibold text-accent-text">
+                        {project.category}
+                      </span>
+                      {extraCategories.map((category) => (
+                        <span key={category} className="text-ink-soft">
+                          · {category}
+                        </span>
+                      ))}
+                      {project.pinned ? (
+                        <span className="ml-auto inline-flex items-center gap-1 text-[13px] font-medium text-ink-soft">
+                          <Pin size={13} aria-hidden="true" />
+                          Featured
+                        </span>
+                      ) : null}
+                    </div>
+
+                    <h3 className="mt-2 font-display text-[1.8rem] leading-tight">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
+                      {project.desc}
+                    </p>
+                    <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">
+                      {project.tags.join(' · ')}
+                    </p>
+
+                    <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 pt-5">
+                      {live ? (
+                        <a
+                          href={live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-arrow text-sm"
+                          aria-label={`${project.title} live site (opens in a new tab)`}
+                        >
+                          Live
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <span className="inline-flex min-h-11 items-center text-sm text-ink-soft">
+                          Live soon
+                        </span>
+                      )}
+
+                      {github ? (
+                        <a
+                          href={github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-arrow text-sm"
+                          aria-label={`${project.title} source code on GitHub (opens in a new tab)`}
+                        >
+                          Code
+                          <Github size={14} aria-hidden="true" />
+                        </a>
+                      ) : null}
+
+                      {youtube ? (
+                        <a
+                          href={youtube}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-arrow text-sm"
+                          aria-label={`${project.title} demo video on YouTube (opens in a new tab)`}
+                        >
+                          Video
+                          <Youtube size={15} aria-hidden="true" />
+                        </a>
+                      ) : null}
                     </div>
                   </div>
-                )}
+                </article>
+              );
+            })}
+          </div>
+        )}
 
-                {/* YouTube Play Button on Hover */}
-                {project.youtube && (
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
-                    <a
-                      href={project.youtube}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-16 h-16 bg-gradient-to-br from-red-600 to-purple-600 rounded-full flex items-center justify-center text-white shadow-lg hover:shadow-2xl hover:shadow-purple-600/50 transform hover:scale-125 transition-all duration-300 animate-bounce-in border-2 border-white/20"
-                    >
-                      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube Play" className="w-8 h-8 drop-shadow-md" />
-                    </a>
-                  </div>
-                )}
-              </div>
-
-              <div className="p-6">
-                <div className="inline-block text-xs font-bold px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30 mb-4">
-                  {project.category}
-                </div>
-
-                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">
-                  {project.title}
-                </h3>
-
-                <p className="text-slate-300 text-sm mb-4 line-clamp-2">
-                  {project.desc}
-                </p>
-
-                <div className="flex gap-2 flex-wrap mb-6">
-                  {project.tags.map((tag, i) => (
-                    <span key={i} className="bg-slate-800/50 text-slate-300 px-2 py-1 rounded text-xs font-bold">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex gap-3 items-center pt-4 border-t border-blue-500/20">
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 px-4 py-2 rounded-lg font-bold text-white bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 transition-all duration-300 flex items-center justify-center gap-2 group/live relative overflow-hidden hover:shadow-lg hover:shadow-green-500/50 hover:scale-105 hover:-translate-y-1"
-                  >
-                    <ExternalLink size={16} />
-                    <span>Live</span>
-                  </a>
-
-                  {project.github && project.github !== '#' ? (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 px-4 py-2 rounded-lg font-bold text-white bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-600 hover:to-slate-700 transition-all duration-300 flex items-center justify-center gap-2 group/github relative overflow-hidden hover:shadow-lg hover:shadow-slate-500/50 hover:scale-105 hover:-translate-y-1"
-                    >
-                      <Github size={16} />
-                      <span>GitHub</span>
-                    </a>
-                  ) : (
-                    <span
-                      className="flex-1 px-4 py-2 rounded-lg font-bold text-white bg-slate-700/80 text-slate-400 cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2 opacity-80"
-                      title="Repo not linked — add github URL in constants.js projects array"
-                    >
-                      <Github size={16} />
-                      <span>GitHub</span>
-                    </span>
-                  )}
-
-                  {project.youtube && (
-                    <a
-                      href={project.youtube}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`px-4 py-2 rounded-lg font-bold transition-all duration-300 flex items-center justify-center gap-2 group/youtube relative overflow-hidden hover:shadow-lg hover:scale-105 hover:-translate-y-1 ${isDark ? 'bg-white hover:bg-slate-50 hover:shadow-red-500/60' : 'bg-slate-100 hover:bg-white border border-red-500/30'}`}
-                    >
-                      <img
-                        src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"
-                        alt="YouTube"
-                        className="w-4 h-4"
-                      />
-                      <span className={`relative z-10 hidden sm:inline font-bold ${isDark ? 'bg-gradient-to-r from-red-600 to-purple-600 bg-clip-text text-transparent' : 'text-red-600'}`}>Video</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center mt-16 flex justify-center gap-4">
-          {projectsToShow > 3 && (
+        {hasMore ? (
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <button
-              onClick={() => setProjectsToShow(Math.max(3, projectsToShow - 3))}
-              className="px-8 py-4 rounded-full font-bold border-2 border-blue-500 text-blue-400 hover:bg-blue-500/10 transition-all duration-300 transform hover:scale-105 inline-flex items-center gap-2"
+              type="button"
+              onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+              className="btn btn-outline"
             >
-              <ChevronLeft size={18} />
-              Show Less
+              Show more projects
+              <Plus size={16} aria-hidden="true" />
             </button>
-          )}
-          {projectsToShow < filteredProjects.length && (
-            <button
-              onClick={() => {
-                setProjectsToShow(projectsToShow + 3);
-                setTimeout(() => {
-                  document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
-                }, 100);
-              }}
-              className="px-8 py-4 rounded-full font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-blue-500/50 inline-flex items-center gap-2"
-            >
-              Show More Projects
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </button>
-          )}
-        </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );
-};
-
-export default Projects;
+}
