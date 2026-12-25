@@ -1,99 +1,128 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
-import './App.css';
-import LoadingScreen from './components/LoadingScreen';
+import { useState, useEffect, useCallback, lazy, Suspense, useRef } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Footer from './components/Footer';
+import HackathonPopup from './components/HackathonPopup';
+import FootballIntro from './components/FootballIntro';
 
-// Lazy load sections below the fold
 const About = lazy(() => import('./components/About'));
-const Achievements = lazy(() => import('./components/Achievements'));
+const Skills = lazy(() => import('./components/Skills'));
 const Projects = lazy(() => import('./components/Projects'));
-const FigmaDesign = lazy(() => import('./components/FigmaDesign'));
+const Hackathons = lazy(() => import('./components/Hackathons'));
+const Arcade = lazy(() => import('./components/Arcade'));
+const Design = lazy(() => import('./components/Design'));
 const Certificates = lazy(() => import('./components/Certificates'));
 const Education = lazy(() => import('./components/Education'));
 const Contact = lazy(() => import('./components/Contact'));
-const Footer = lazy(() => import('./components/Footer'));
+
+function getInitialTheme() {
+  if (typeof document === 'undefined') return 'light';
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+}
+
+function shouldShowSplash() {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  // Explicit replay (?intro=1) and QA seek (?introSeek=...) always show the intro.
+  if (params.get('intro') === '1' || params.get('splash') === '1' || params.has('introSeek')) return true;
+  // While developing locally, always play the intro so refreshes show it.
+  if (import.meta.env.DEV) return true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  try {
+    if (window.sessionStorage.getItem('pp-splash-seen') === '1') return false;
+  } catch {
+    /* sessionStorage unavailable — play on this page load */
+  }
+  return true;
+}
 
 export default function Portfolio() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [isDark, setIsDark] = useState(true);
+  const [theme, setTheme] = useState(getInitialTheme);
+  const [showSplash, setShowSplash] = useState(shouldShowSplash);
+  const progressRef = useRef(null);
+
+  const finishSplash = useCallback(() => setShowSplash(false), []);
 
   useEffect(() => {
-    setIsLoading(true);
-    // Reduced from 2000ms to 800ms for better performance while maintaining branding
-    const timer = setTimeout(() => setIsLoading(false), 800);
-    return () => clearTimeout(timer);
+    const root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
+    root.style.colorScheme = theme;
+
+    try {
+      localStorage.setItem('pp-theme', theme);
+    } catch {
+      /* storage unavailable — the class toggle still works */
+    }
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#12100E' : '#F4F0E8');
+  }, [theme]);
+
+  useEffect(() => {
+    const bar = progressRef.current;
+    if (!bar) return undefined;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = `scaleX(${progress})`;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
-  useEffect(() => {
-    if (isLoading) return;
-
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -100px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const target = entry.target;
-          
-          if (target.classList.contains('scroll-animate-left')) {
-            target.classList.add('scroll-visible-left');
-          } else if (target.classList.contains('scroll-animate-right')) {
-            target.classList.add('scroll-visible-right');
-          } else if (target.classList.contains('scroll-animate-up')) {
-            target.classList.add('scroll-visible-up');
-          } else if (target.classList.contains('scroll-animate-scale')) {
-            target.classList.add('scroll-visible-scale');
-          }
-          
-          observer.unobserve(target);
-        }
-      });
-    }, observerOptions);
-
-    // Initial check for elements
-    const observeElements = () => {
-      const elements = document.querySelectorAll('[class*="scroll-animate"]');
-      elements.forEach((el) => observer.observe(el));
-    };
-
-    observeElements();
-
-    // Use MutationObserver to watch for lazy-loaded content
-    const mutationObserver = new MutationObserver(() => {
-      observeElements();
-    });
-
-    mutationObserver.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
-
-    return () => {
-      observer.disconnect();
-      mutationObserver.disconnect();
-    };
-  }, [isLoading]);
+  const toggleTheme = () => {
+    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  };
 
   return (
     <>
-      {isLoading && <LoadingScreen />}
+      {showSplash && <FootballIntro onComplete={finishSplash} />}
 
-      <div className={`min-h-screen ${isDark ? 'bg-gradient-to-b from-slate-950 via-slate-900 to-black text-white' : 'bg-gradient-to-b from-slate-50 via-blue-50 to-white text-slate-900'} overflow-x-clip transition-colors duration-500`}>
-        <Navbar isDark={isDark} setIsDark={setIsDark} />
-        <Hero />
-        <Suspense fallback={<div className="h-20" />}>
-          <About />
-          <Projects />
-          <FigmaDesign />
-          <Certificates />
-          <Achievements isLoading={isLoading} />
-          <Education />
-          <Contact />
-          <Footer />
-        </Suspense>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 z-[130] h-[3px] origin-left scale-x-0 bg-accent"
+      />
+
+      <div className="min-h-screen bg-paper text-ink">
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
+
+        <main id="main-content">
+          <Hero />
+
+          <Suspense fallback={<div className="min-h-[40vh]" aria-hidden="true" />}>
+            <About />
+            <Skills />
+            <Projects />
+            <Hackathons />
+            <Arcade />
+            <Design />
+            <Certificates />
+            <Education />
+            <Contact />
+          </Suspense>
+        </main>
+
+        <HackathonPopup ready={!showSplash} />
+        <Footer />
       </div>
     </>
   );
