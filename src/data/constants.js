@@ -1,3 +1,63 @@
+export const EMAIL = 'prashantparmar9919@gmail.com';
+
+export const SKILL_GROUPS = [
+  {
+    title: 'Frontend',
+    blurb: 'Interfaces that feel fast, obvious and accessible.',
+    items: [
+      'React.js',
+      'React Native',
+      'Next.js',
+      'Zustand',
+      'shadcn/ui',
+      'AngularJS',
+      'JavaScript',
+      'TypeScript',
+      'HTML5',
+      'CSS3',
+      'Tailwind CSS',
+      'Bootstrap',
+      'Redux',
+    ],
+  },
+  {
+    title: 'Backend & APIs',
+    blurb: 'APIs and real-time systems that hold up under load.',
+    items: [
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'MySQL',
+      'PostgreSQL',
+      'Firebase',
+      'Supabase',
+      'REST APIs',
+      'Microservices',
+      'RabbitMQ',
+      'WebSocket',
+    ],
+  },
+  {
+    title: 'Data & AI',
+    blurb: 'Turning raw data into practical intelligence — and systems that scale.',
+    items: ['Python', 'NumPy', 'Pandas', 'Machine Learning', 'AI Integration', 'C/C++', 'System Design'],
+  },
+  {
+    title: 'Cloud, Design & Tools',
+    blurb: 'From first commit to shipped product, wireframe to final UI.',
+    items: [
+      'Docker',
+      'Kubernetes',
+      'AWS',
+      'Git',
+      'GitHub',
+      'Figma',
+      'Adobe Illustrator',
+      'Postman',
+    ],
+  },
+];
+
 export const certificates = [
   { id: 1, title: 'CS105: Introduction to Python', issuer: 'Saylor.org', date: 'December 19, 2025', image: 'https://res.cloudinary.com/dgib19szk/image/upload/f_auto,q_auto,w_600/v1767782202/5645318445PP-1_n1xomm.png' },
   { id: 2, title: 'Building with Artificial Intelligence', issuer: 'Saylor.org', date: 'December 19, 2025', image: 'https://res.cloudinary.com/dgib19szk/image/upload/f_auto,q_auto,w_600/v1767782202/1755841329PP-1_j6rc80.png' },
@@ -83,14 +143,14 @@ export const achievements = [
     badge: 'Offline Hackathon Winner',
     subtitle: 'Mehsana, Gujarat - 2025',
     location: 'Ganpat University, Mehsana',
-    project: 'CampusFlow',
+    project: 'KisanDost',
     duration: '30-Hour Build',
     rank: '02',
     rankLabel: '2nd Place',
     summary:
-      'Clinched 2nd place at Ganpat University Mehsana with a polished campus operations concept focused on usability, execution, and production-ready thinking.',
+      'Clinched 2nd place at Ganpat University, Mehsana with KisanDost, upgraded with an optimized AI crop-disease model.',
     detail:
-      'Built CampusFlow, a smart campus operations dashboard concept with AI-powered scheduling, issue reporting, and analytics. This dummy achievement is included to help you scale the section with future real wins.',
+      'Took KisanDost to Convergence Hackathon at Ganpat University with an optimized AI model for crop-disease detection, alongside profit prediction and regional-language support — winning 2nd place in a 30-hour build.',
     heroImage:
       'https://res.cloudinary.com/dgib19szk/image/upload/v1779168775/IMG_7243.JPG_izgilg.jpg',
     sideImage:
@@ -104,13 +164,25 @@ export const achievements = [
     footerLabel: 'Convergence Ganpat 2026',
     liveUrl: '/IMG_7225.MOV',
     videoUrl: '/IMG_7225.MOV',
-    tags: ['Product', 'UI/UX', 'AI'],
-    detailTags: ['Dummy Data', 'Hackathon', 'Dashboard', 'Prototype'],
+    tags: ['React', 'Python', 'AI'],
+    detailTags: ['30 Hours', 'AI Model', 'KisanDost', 'Python'],
     featured: false,
     accent: 'violet',
   },
 ];
 
+export const PROJECT_CATEGORIES = [
+  'All',
+  'Full Stack',
+  'Web',
+  'App',
+  'System Design',
+  'AI & Models',
+  'Games',
+];
+
+// Add new projects here. `category` is the primary label; add `categories`
+// (an array) to show a project under more than one filter as well.
 export const projects = [
   {
     title: 'Zylora',
@@ -130,6 +202,7 @@ export const projects = [
     tags: ['React JS', 'Next.js', 'MongoDB', 'Python', 'Node.js', 'Express'],
     image: 'https://res.cloudinary.com/dgib19szk/image/upload/f_auto,q_auto,w_800/v1774428997/Screenshot_2026-03-25_141520_pa3qyq.png',
     category: 'Full Stack',
+    categories: ['Full Stack', 'AI & Models'],
     github: 'https://github.com/patelmanan112/ps-03-ventureHack.git',
     live: 'https://venturehack.netlify.app',
     youtube: 'https://www.youtube.com/watch?v=demo-video', // Placeholder for mandatory video
@@ -141,7 +214,7 @@ export const projects = [
     desc: 'Built a Coursera-inspired learning platform clone using HTML, CSS, and JavaScript with a responsive UI.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     image: 'https://res.cloudinary.com/dgib19szk/image/upload/f_auto,q_auto,w_800/v1767780750/Screenshot_2026-01-07_102815_rr1koh.png',
-    category: 'Frontend',
+    category: 'Web',
     github: 'https://github.com/Parmarprashant/coursera-clone',
     live: 'https://courseraa-prashant.netlify.app',
     youtube: 'https://youtu.be/bOv65Dt3avk?si=x2qNM685yzrV1PNp'
@@ -151,7 +224,7 @@ export const projects = [
     desc: 'Built a Delhivery platform clone using HTML, CSS, and JavaScript with a responsive UI.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     image: 'https://res.cloudinary.com/dgib19szk/image/upload/f_auto,q_auto,w_800/v1767780750/Screenshot_2026-01-07_103140_fx5l0q.png',
-    category: 'Frontend',
+    category: 'Web',
     github: 'https://github.com/Parmarprashant/delhivery-clone',
     live: 'https://del-prashant.netlify.app',
     youtube: 'https://youtu.be/znt3gThQh4g?si=l8NLNiQVXbgACb0E'
@@ -161,7 +234,7 @@ export const projects = [
     desc: 'Built a Skipii platform clone using HTML, CSS, and JavaScript with a responsive UI.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     image: 'https://res.cloudinary.com/dgib19szk/image/upload/f_auto,q_auto,w_800/v1767780750/Screenshot_2026-01-07_103834_z0bjuj.png',
-    category: 'Frontend',
+    category: 'Web',
     github: 'https://github.com/Parmarprashant/skipii-clone',
     live: 'https://skippi-prashant.netlify.app',
     youtube: 'https://youtu.be/AAypqWni_MM?si=EZaaIZhWFAGqC5FG'
@@ -171,7 +244,7 @@ export const projects = [
     desc: 'Built a BluetoKaiCoffee platform clone using HTML, CSS, and JavaScript with a responsive UI.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     image: 'https://res.cloudinary.com/dgib19szk/image/upload/f_auto,q_auto,w_800/v1767780750/Screenshot_2026-01-07_104334_zlcpvi.png',
-    category: 'Frontend',
+    category: 'Web',
     github: 'https://github.com/Parmarprashant/bluetokai-clone',
     live: 'https://blue-clone-prashant.netlify.app',
     youtube: 'https://youtu.be/O6Mdh3mOgCo?si=3erYXPQ9AzeIjcr3'
@@ -181,7 +254,7 @@ export const projects = [
     desc: 'Built a Postman API platform clone using HTML, CSS, and JavaScript with responsive design',
     tags: ['HTML', 'CSS', 'JavaScript'],
     image: 'https://res.cloudinary.com/dgib19szk/image/upload/f_auto,q_auto,w_800/v1767780750/Screenshot_2026-01-07_104426_inuup6.png',
-    category: 'Frontend',
+    category: 'Web',
     github: 'https://github.com/Parmarprashant/postman-clone',
     live: 'https://post-clone-prashan.netlify.app',
     youtube: 'https://youtu.be/1ZDdGl2ar2U?si=V5s70zRHTWk0oXmN'
@@ -191,7 +264,7 @@ export const projects = [
     desc: 'Built a Blix Scooter platform clone using HTML, CSS, and JavaScript with modern UI',
     tags: ['HTML', 'CSS', 'JavaScript'],
     image: 'https://res.cloudinary.com/dgib19szk/image/upload/f_auto,q_auto,w_800/v1767780751/Screenshot_2026-01-07_104517_bsyo7d.png',
-    category: 'Frontend',
+    category: 'Web',
     github: 'https://github.com/Parmarprashant/blix-scooter-clone',
     live: 'https://bliss-clone.netlify.app',
     youtube: 'https://youtu.be/lVykFH56af8?si=y45U3vmHcRnK3Dgd'
@@ -302,5 +375,5 @@ export const figmaDesigns = [
 
 export const education = [
   { school: 'Swaminarayan University', field: 'Computer Engineering', detail: 'Relevant coursework: Data Structures, Machine Learning, DBMS, System Design, and Web Development.' },
-  { school: "Little flower's School", field: 'Higher Secondary Education', detail: 'Focus on Science and Mathematics. With Some Coding experience in Python', year: '2023-2025' },
+  { school: "Little flower's School", field: 'Higher Secondary Education', detail: 'Focus on Science and Mathematics, with early coding experience in Python.', year: '2023-2025' },
 ];
