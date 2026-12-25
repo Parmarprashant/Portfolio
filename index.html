@@ -4,13 +4,40 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Prashant Parmar | Full Stack MERN Developer & UI/UX Designer | Hackathon Winner</title>
-    <meta name="description" content="Official portfolio of Prashant Parmar, a Full Stack MERN Developer and UI/UX Designer from India. Specializing in React, Node.js, and AI-driven solutions. Award-winning hackathon participant." />
+    <meta name="description" content="Portfolio of Prashant Parmar — full-stack developer and UI/UX designer from Gujarat, India. Hackathon winner, MERN stack builder and the maker of KisanDost and Zylora." />
     <meta name="keywords" content="Prashant Parmar, Full Stack Developer, MERN Stack, React Developer India, Node.js Expert, UI/UX Designer Figma, KisanDost, AI Agriculture, Ganpat University Developer, Portfolio" />
     <meta name="author" content="Prashant Parmar" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="author" href="https://www.linkedin.com/in/prashant-parmar-0700373a1/" />
+
+    <!-- Theme bootstrap (runs before paint to avoid a flash of the wrong theme) -->
+    <script>
+      (function () {
+        try {
+          // Default to light mode; only a saved preference switches to dark.
+          var stored = localStorage.getItem('pp-theme');
+          var isDark = stored === 'dark';
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#12100E' : '#F4F0E8');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Fonts: Instrument Serif (display) / Instrument Sans (body) / Noto Sans Gujarati -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Gujarati:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -37,13 +64,9 @@
     <link rel="alternate" href="https://prashantparmar.vercel.app/" hreflang="x-default" />
 
     <!-- Theme Color for Browser UI -->
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#F4F0E8" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-
-    <!-- Robots -->
-    <meta name="robots" content="index, follow" />
-    <meta name="googlebot" content="index, follow" />
 
     <!-- Manifest -->
     <link rel="manifest" href="/manifest.json" />
@@ -53,6 +76,11 @@
 
     <!-- Preload LCP Image -->
     <link rel="preload" as="image" href="https://res.cloudinary.com/dgib19szk/image/upload/f_auto,q_auto,w_600/v1767781842/WhatsApp_Image_2025-12-19_at_6.26.39_PM_sqhrst.jpg" fetchpriority="high" />
+
+    <!-- Preload the uncompressed intro GLB + frame-0 posters at millisecond 0 (parallel with the JS bundle) -->
+    <link rel="preload" href="/models/prashant-kick.glb" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="/poster/intro-poster-desktop.webp" as="image" media="(min-aspect-ratio: 82/100)" />
+    <link rel="preload" href="/poster/intro-poster-portrait.webp" as="image" media="(max-aspect-ratio: 82/100)" />
 
     <!-- Structured Data (JSON-LD) for SEO -->
     <script type="application/ld+json">
@@ -76,16 +104,16 @@
           "name": "Swaminarayan University"
         },
         "knowsAbout": [
-          "Full Stack Development", 
-          "MERN Stack", 
-          "React JS", 
-          "Next.js", 
-          "Node.js", 
-          "Express.js", 
-          "MongoDB", 
-          "UI/UX Design", 
-          "Figma", 
-          "Python", 
+          "Full Stack Development",
+          "MERN Stack",
+          "React JS",
+          "Next.js",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "UI/UX Design",
+          "Figma",
+          "Python",
           "AI Solutions",
           "REST APIs",
           "WebRTC",
