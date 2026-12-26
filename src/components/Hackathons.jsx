@@ -149,8 +149,7 @@ export default function Hackathons() {
                     ref={videoRef}
                     src={CONVERGENCE_WIN.videoUrl}
                     poster={CONVERGENCE_WIN.heroImage}
-                    className="h-full w-full object-cover"
-                    controls
+                    className="pointer-events-none h-full w-full object-cover"
                     muted
                     playsInline
                     loop
