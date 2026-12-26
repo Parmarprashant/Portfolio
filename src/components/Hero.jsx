@@ -48,12 +48,22 @@ export default function Hero() {
 
             <Reveal delay={0.12}>
               <p className="mt-8 max-w-xl text-[17px] leading-relaxed text-ink-soft sm:text-lg">
-                Full-stack developer and UI/UX designer in my second year of Computer
-                Engineering at Swaminarayan University. I&apos;ve built 17 projects so far —
-                including <strong className="font-semibold text-ink">KisanDost</strong>, an
-                AI platform for farmers that won 1st place at Sangam University, and{' '}
-                <strong className="font-semibold text-ink">Zylora</strong>, a full-stack
-                e-commerce platform with live chat and video calling.
+                I&apos;m a{' '}
+                <strong className="font-semibold text-ink">Computer Engineering student</strong>{' '}
+                passionate about{' '}
+                <strong className="font-semibold text-ink">
+                  full-stack development, AI/ML, UI/UX design, and creative problem-solving
+                </strong>
+                . I enjoy turning ideas into{' '}
+                <strong className="font-semibold text-ink">
+                  intelligent, intuitive digital experiences
+                </strong>
+                , exploring emerging technologies, and focusing on the details that make good
+                products great. Always curious, constantly learning, and{' '}
+                <strong className="font-semibold text-ink">
+                  driven to build things that make an impact
+                </strong>
+                .
               </p>
             </Reveal>
 

@@ -34,15 +34,15 @@ export default function Certificates() {
     );
 
   const arrowClass =
-    'flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors duration-150 hover:border-ink hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-line disabled:hover:bg-paper disabled:hover:text-ink';
+    'flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors duration-150 hover:border-ink hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-line disabled:hover:bg-paper disabled:hover:text-ink';
 
   return (
-    <section id="certificates" className="border-t border-line py-12 sm:py-14 lg:py-16">
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10">
+    <section id="certificates" className="border-t border-line py-14 sm:py-16 lg:py-20">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="eyebrow">Certificates</p>
-            <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl lg:text-6xl">
               Receipts for the learning.
             </h2>
           </div>
@@ -55,10 +55,10 @@ export default function Certificates() {
               aria-label="Previous certificates"
               className={arrowClass}
             >
-              <ChevronLeft size={18} aria-hidden="true" />
+              <ChevronLeft size={20} aria-hidden="true" />
             </button>
             <span
-              className="min-w-[76px] text-center text-sm tabular-nums text-ink-soft"
+              className="min-w-[96px] text-center text-[15px] tabular-nums text-ink-soft"
               aria-live="polite"
             >
               Page {safePage + 1} of {totalPages}
@@ -70,14 +70,14 @@ export default function Certificates() {
               aria-label="Next certificates"
               className={arrowClass}
             >
-              <ChevronRight size={18} aria-hidden="true" />
+              <ChevronRight size={20} aria-hidden="true" />
             </button>
           </div>
         </div>
 
         <ul
           key={safePage}
-          className="fade-in mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4"
+          className="fade-in mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-5"
         >
           {visibleCertificates.map((certificate, index) => {
             const globalIndex = start + index;
@@ -89,7 +89,7 @@ export default function Certificates() {
                   aria-label={`View certificate: ${certificate.title} from ${certificate.issuer}`}
                   className="group block w-full cursor-pointer text-left"
                 >
-                  <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[14px] border border-line bg-[#f4efe6] p-2">
+                  <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[16px] border border-line bg-[#f4efe6] p-2">
                     <img
                       src={certificate.image}
                       alt=""
@@ -100,10 +100,10 @@ export default function Certificates() {
                       decoding="async"
                     />
                   </div>
-                  <h3 className="mt-3 text-[15px] font-semibold leading-snug transition-colors duration-200 group-hover:text-accent-text">
+                  <h3 className="mt-3.5 text-lg font-semibold leading-snug transition-colors duration-200 group-hover:text-accent-text">
                     {certificate.title}
                   </h3>
-                  <p className="mt-1 text-[13px] text-ink-soft">
+                  <p className="mt-1 text-sm text-ink-soft">
                     {certificate.issuer} · {certificate.date}
                   </p>
                 </button>
