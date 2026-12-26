@@ -51,8 +51,8 @@ export default function BackgroundMusic({ active = true }) {
     const audio = audioRef.current;
     if (!audio || !enabledRef.current || !audio.paused) return;
 
-    // Never start from 0:00 when the media is ready.
-    if (audio.readyState >= 1 && audio.currentTime < START_TIME) {
+    // Never start from 0:00 (also covers replaying after the track has ended).
+    if (audio.readyState >= 1 && (audio.currentTime < START_TIME || audio.ended)) {
       try {
         audio.currentTime = startTimeFor(audio);
       } catch {
@@ -80,6 +80,14 @@ export default function BackgroundMusic({ active = true }) {
     const audio = audioRef.current;
     if (!audio) return undefined;
 
+    let loopPending = false;
+    let loopTimers = [];
+
+    const clearLoopTimers = () => {
+      loopTimers.forEach((timer) => window.clearTimeout(timer));
+      loopTimers = [];
+    };
+
     const seekToStart = () => {
       try {
         audio.currentTime = startTimeFor(audio);
@@ -92,16 +100,68 @@ export default function BackgroundMusic({ active = true }) {
       if (audio.currentTime < START_TIME) seekToStart();
     };
 
-    // Loop from 0:05.30 back to the end, never back to 0:00.
-    const onEnded = () => {
-      seekToStart();
-      if (wantPlayRef.current && enabledRef.current) {
-        audio.play().catch(() => {});
+    // Loop 0:05.30 → end → 0:05.30. Mobile browsers (iOS Safari / Chrome) can reject
+    // play() while a seek is still pending, so wait for "seeked" before resuming.
+    const resumeAfterSeek = () => {
+      if (!loopPending) return;
+      loopPending = false;
+      clearLoopTimers();
+      audio.removeEventListener('seeked', resumeAfterSeek);
+      if (!wantPlayRef.current || !enabledRef.current) return;
+
+      const attempt = audio.play();
+      if (attempt && typeof attempt.then === 'function') {
+        attempt.catch(() => {
+          // The decoder may still have been flushing the seek — retry once shortly after.
+          loopTimers.push(
+            window.setTimeout(() => {
+              if (wantPlayRef.current && enabledRef.current && audio.paused) {
+                audio.play().catch(() => {});
+              }
+            }, 280)
+          );
+        });
+      }
+    };
+
+    const restartLoop = () => {
+      if (loopPending) return;
+      if (!wantPlayRef.current || !enabledRef.current) return;
+      loopPending = true;
+      audio.addEventListener('seeked', resumeAfterSeek);
+      try {
+        audio.currentTime = startTimeFor(audio);
+      } catch {
+        resumeAfterSeek();
+        return;
+      }
+      // If the playhead is already at the offset, "seeked" may never fire.
+      loopTimers.push(window.setTimeout(resumeAfterSeek, 220));
+      // Safety net if the seek itself stalls on a slow mobile decoder.
+      loopTimers.push(
+        window.setTimeout(() => {
+          if (audio.paused && wantPlayRef.current && enabledRef.current) resumeAfterSeek();
+        }, 900)
+      );
+    };
+
+    const onEnded = () => restartLoop();
+
+    // Some mobile browsers stop at the end without a usable "ended" — cover timeupdate too.
+    const onTimeUpdate = () => {
+      if (loopPending || audio.seeking) return;
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      if (audio.currentTime >= audio.duration - 0.08 && audio.currentTime > START_TIME + 1) {
+        restartLoop();
       }
     };
 
     const onPlay = () => setPlaying(true);
-    const onPause = () => setPlaying(false);
+    const onPause = () => {
+      setPlaying(false);
+      // Backup for browsers that pause at the end without firing "ended".
+      if (audio.ended) restartLoop();
+    };
 
     const onGesture = (event) => {
       if (!wantPlayRef.current || !enabledRef.current) return;
@@ -115,12 +175,14 @@ export default function BackgroundMusic({ active = true }) {
       if (document.hidden) {
         audio.pause();
       } else if (audio.paused) {
+        if (audio.ended) seekToStart();
         audio.play().catch(() => {});
       }
     };
 
     audio.addEventListener('loadedmetadata', onLoadedMetadata);
     audio.addEventListener('ended', onEnded);
+    audio.addEventListener('timeupdate', onTimeUpdate);
     audio.addEventListener('play', onPlay);
     audio.addEventListener('pause', onPause);
     GESTURE_EVENTS.forEach((name) =>
@@ -131,8 +193,12 @@ export default function BackgroundMusic({ active = true }) {
     if (audio.readyState >= 1) onLoadedMetadata();
 
     return () => {
+      loopPending = false;
+      clearLoopTimers();
       audio.removeEventListener('loadedmetadata', onLoadedMetadata);
       audio.removeEventListener('ended', onEnded);
+      audio.removeEventListener('seeked', resumeAfterSeek);
+      audio.removeEventListener('timeupdate', onTimeUpdate);
       audio.removeEventListener('play', onPlay);
       audio.removeEventListener('pause', onPause);
       GESTURE_EVENTS.forEach((name) => window.removeEventListener(name, onGesture));
