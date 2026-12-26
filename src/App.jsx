@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Footer from './components/Footer';
 import HackathonPopup from './components/HackathonPopup';
+import BackgroundMusic from './components/BackgroundMusic';
 import FootballIntro from './components/FootballIntro';
 
 const About = lazy(() => import('./components/About'));
@@ -122,6 +123,7 @@ export default function Portfolio() {
         </main>
 
         <HackathonPopup ready={!showSplash} />
+        <BackgroundMusic active={!showSplash} />
         <Footer />
       </div>
     </>

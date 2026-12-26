@@ -24,6 +24,8 @@ export default function HackathonPopup({ ready = true }) {
       /* storage unavailable — still show the popup once */
     }
 
+    // Give the background music time to start and fade in after the intro before
+    // this popup takes over the screen.
     const timer = window.setTimeout(() => {
       setOpen(true);
       try {
@@ -31,7 +33,7 @@ export default function HackathonPopup({ ready = true }) {
       } catch {
         /* ignore */
       }
-    }, 1100);
+    }, 2400);
 
     return () => window.clearTimeout(timer);
   }, [ready]);
