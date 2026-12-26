@@ -1,17 +1,15 @@
 import { ArrowDown, Download, Play } from 'lucide-react';
 import Reveal from './Reveal';
+import PhotoStack from './PhotoStack';
 
 const RESUME_URL =
   'https://drive.google.com/file/d/1tuYPCg7qN50TX6j2WXJ9uBm1uVOewMy5/view?usp=sharing';
 
-const PROFILE_CDN = 'https://res.cloudinary.com/dgib19szk/image/upload/f_auto,q_auto';
-const PROFILE_BASE = '/v1767781842/WhatsApp_Image_2025-12-19_at_6.26.39_PM_sqhrst.jpg';
-
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
+    <section id="top" className="relative overflow-hidden pt-36 pb-16 sm:pt-40 lg:pt-36 lg:pb-24">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10">
-        <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-8">
+        <div className="grid items-center gap-12 sm:gap-16 lg:grid-cols-12 lg:gap-14 xl:gap-16">
           <div className="lg:col-span-7">
             <Reveal>
               <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] text-ink-soft sm:text-base">
@@ -100,12 +98,12 @@ export default function Hero() {
             </Reveal>
           </div>
 
-          <div className="lg:col-span-5">
-            <Reveal delay={0.14} className="relative mx-auto w-[84%] max-w-[360px] sm:w-[72%] lg:w-full">
+          <div className="order-first lg:order-none lg:col-span-5">
+            <Reveal delay={0.14} className="relative mx-auto w-[84%] max-w-[440px] sm:w-[76%] lg:w-full">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 60 60"
-                className="absolute -left-5 -top-6 h-10 w-10 text-accent sm:-left-7 sm:h-12 sm:w-12"
+                className="absolute -top-11 left-0 h-10 w-10 text-accent sm:-left-2 sm:-top-12 sm:h-12 sm:w-12"
               >
                 <path
                   d="M30 4v52M4 30h52M11 11l38 38M49 11L11 49"
@@ -115,20 +113,7 @@ export default function Hero() {
                 />
               </svg>
 
-              <figure className="polaroid relative z-10 mx-auto w-[90%] -rotate-2">
-                <div className="aspect-[4/5] overflow-hidden">
-                  <img
-                    src={`${PROFILE_CDN},w_600${PROFILE_BASE}`}
-                    srcSet={`${PROFILE_CDN},w_400${PROFILE_BASE} 400w, ${PROFILE_CDN},w_600${PROFILE_BASE} 600w, ${PROFILE_CDN},w_800${PROFILE_BASE} 800w`}
-                    sizes="(max-width: 1024px) 320px, 380px"
-                    alt="Portrait of Prashant Parmar"
-                    className="h-full w-full object-cover object-top"
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                  />
-                </div>
-              </figure>
+              <PhotoStack />
             </Reveal>
           </div>
         </div>

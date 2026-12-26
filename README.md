@@ -4,7 +4,7 @@ Personal portfolio for **Prashant Parmar**, a full-stack developer and UI/UX des
 
 ## What is in here
 
-- **Hero** — profile-first intro (headline, role, studies, projects and wins) with a single personal portrait photo and live India time.
+- **Hero** — profile-first intro (headline, role, bio and links). On the right (and at the top on mobile/tablet, above the intro text) is a fanned stack of four polaroid photos (`src/components/PhotoStack.jsx`, optimized WebPs in `public/photos/`) that shuffles every 2.6 s: the top card lifts away and the next photo comes forward in an endless loop. The shuffle pauses while the pointer hovers over the photo area (and when off-screen or with `prefers-reduced-motion`).
 - **Projects** — a filterable project wall built to grow: **All, Full Stack, Web, App, System Design, AI & Models, Games** with live counts, "Show more" batching and friendly empty states for categories waiting on new work. Starts with 17 projects, featured ones first.
 - **Hackathons** — a dedicated section for the two wins with **KisanDost**: 1st place at Sangam University and 2nd place at Ganpat University with an optimized AI model, with event photos, details and links. The pitch video auto-plays muted when you scroll to it (and pauses when it leaves the viewport). A one-time popup after the page loads announces both wins and links straight to this section.
 - **Playground** — three playable builds right in the page:
@@ -98,7 +98,7 @@ The form uses EmailJS with the service/template configuration in `src/components
     │   ├── TicTacToe.jsx         # minimax tic tac toe
     │   └── MemoryGame.jsx        # memory match
     └── components/
-        ├── Navbar.jsx, Hero.jsx, FootballIntro.tsx, Footer.jsx
+        ├── Navbar.jsx, Hero.jsx, PhotoStack.jsx, FootballIntro.tsx, Footer.jsx
         ├── Projects.jsx, Hackathons.jsx, Arcade.jsx, Design.jsx
         ├── About.jsx, Skills.jsx, Certificates.jsx, Education.jsx, Contact.jsx
         ├── HackathonPopup.jsx
