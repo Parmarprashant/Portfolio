@@ -104,17 +104,16 @@ const CAM_L_END_POS = new THREE.Vector3(-0.4, 1.2, 2.1);
 const CAM_L_END_TARGET = new THREE.Vector3(0.7, 1.42, -8.3);
 const CAM_L_FOV = 38;
 
-// Portrait rig: wider FOV, camera slightly left so the player sits left-of-center (≈32%).
-// Starts 1.15 m farther back and 0.4 m left so the narrow frame still fits the full poised
-// stance, converges to the same impact framing, then eases 1.4 m forward + 0.15 m lateral.
-const PORTRAIT_RUNUP_SHIFT_X = 0.4;
-const CAM_P_RUNUP_POS = new THREE.Vector3(-1.9 - PORTRAIT_RUNUP_SHIFT_X, 1.2, 4.0 + RUNUP_CAMERA_BACK);
-const CAM_P_RUNUP_TARGET = new THREE.Vector3(0.9 - PORTRAIT_RUNUP_SHIFT_X, 1.45, -8.0 + RUNUP_CAMERA_BACK);
-const CAM_P_IMPACT_POS = new THREE.Vector3(-1.9, 1.2, 4.0);
-const CAM_P_IMPACT_TARGET = new THREE.Vector3(0.9, 1.45, -8.0);
-const CAM_P_END_POS = new THREE.Vector3(-1.75, 1.24, 2.6);
-const CAM_P_END_TARGET = new THREE.Vector3(1.0, 1.55, -8.2);
-const CAM_P_FOV = 54;
+// Portrait rig: wider FOV, camera almost straight behind the ball so the whole goal and the
+// player stay inside the narrow phone frame throughout the run-up. It starts 0.9 m farther
+// back, dollies forward to the impact framing, then eases 0.3 m forward.
+const CAM_P_RUNUP_POS = new THREE.Vector3(-1.9, 1.25, 5.6);
+const CAM_P_RUNUP_TARGET = new THREE.Vector3(-0.2, 1.45, -8.0);
+const CAM_P_IMPACT_POS = new THREE.Vector3(-1.9, 1.2, 4.7);
+const CAM_P_IMPACT_TARGET = new THREE.Vector3(-0.2, 1.45, -8.0);
+const CAM_P_END_POS = new THREE.Vector3(-1.78, 1.24, 4.4);
+const CAM_P_END_TARGET = new THREE.Vector3(-0.15, 1.55, -8.2);
+const CAM_P_FOV = 67;
 const PORTRAIT_ASPECT = 0.82;
 
 // Net spring / trail tuning.
